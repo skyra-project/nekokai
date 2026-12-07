@@ -86,6 +86,8 @@
 	"tickleDescription": "Надає зображення того, як ви лоскочете когось",
 	"tickleName": "tickle",
 	"tickleOptionDescription": "Людина, яку полоскотати",
+	"unavailableError": "weeb.sh зараз недоступний, спробуйте ще раз пізніше.",
+	"unexpectedError": "Під час отримання зображення сталася помилка, спробуйте ще раз пізніше.",
 	"wastedDescription": "Надає зображення того, як вас перевершують",
 	"wastedName": "wasted",
 	"userOptionName": "користувач"

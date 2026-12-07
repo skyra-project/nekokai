@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh şu anda kullanılamıyor, lütfen daha sonra tekrar dene.",
+	"unexpectedError": "Görsel alınırken bir hata oluştu, lütfen daha sonra tekrar dene."
+}
