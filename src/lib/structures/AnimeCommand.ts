@@ -2,26 +2,22 @@ import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty, isNullishOrZero } from '@sapphire/utilities';
 import { Command, type AutocompleteInteractionArguments } from '@skyra/http-framework';
-import { getSupportedUserLanguageT, type TFunction, type TypedT } from '@skyra/http-framework-i18n';
+import { getSupportedUserLanguageT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
-import type { LocaleString } from 'discord-api-types/v10';
 import { getAniListTitle, MediaFormat, type AnilistEntryTypeByKind } from '#lib/anilist';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-
-const Root = LanguageKeys.Commands.AniList;
 
 const FormatKeys = {
-	[MediaFormat.Manga]: Root.MediaFormatManga,
-	[MediaFormat.Movie]: Root.MediaFormatMovie,
-	[MediaFormat.Music]: Root.MediaFormatMusic,
-	[MediaFormat.Novel]: Root.MediaFormatNovel,
-	[MediaFormat.OriginalNetAnimation]: Root.MediaFormatOriginalNetAnimation,
-	[MediaFormat.OneShot]: Root.MediaFormatOneShot,
-	[MediaFormat.OriginalVideoAnimation]: Root.MediaFormatOriginalVideoAnimation,
-	[MediaFormat.Special]: Root.MediaFormatSpecial,
-	[MediaFormat.TV]: Root.MediaFormatTV,
-	[MediaFormat.TVShort]: Root.MediaFormatTVShort
-} satisfies Record<MediaFormat, TypedT>;
+	[MediaFormat.Manga]: 'commands/anilist:mediaFormatManga',
+	[MediaFormat.Movie]: 'commands/anilist:mediaFormatMovie',
+	[MediaFormat.Music]: 'commands/anilist:mediaFormatMusic',
+	[MediaFormat.Novel]: 'commands/anilist:mediaFormatNovel',
+	[MediaFormat.OriginalNetAnimation]: 'commands/anilist:mediaFormatOriginalNetAnimation',
+	[MediaFormat.OneShot]: 'commands/anilist:mediaFormatOneShot',
+	[MediaFormat.OriginalVideoAnimation]: 'commands/anilist:mediaFormatOriginalVideoAnimation',
+	[MediaFormat.Special]: 'commands/anilist:mediaFormatSpecial',
+	[MediaFormat.TV]: 'commands/anilist:mediaFormatTV',
+	[MediaFormat.TVShort]: 'commands/anilist:mediaFormatTVShort'
+} satisfies Record<MediaFormat, LocaleKey>;
 
 export abstract class AnimeCommand<Kind extends 'anime' | 'manga'> extends Command {
 	public override async autocompleteRun(interaction: Command.AutocompleteInteraction, options: AnimeCommand.AutocompleteArguments<Kind>) {
@@ -38,13 +34,13 @@ export abstract class AnimeCommand<Kind extends 'anime' | 'manga'> extends Comma
 		return interaction.reply({ choices: entries });
 	}
 
-	protected renderAutocompleteOptionName(t: TFunction, titleLanguage: AniListSearchTitleLanguage, value: AnilistEntryTypeByKind<Kind>) {
+	protected renderAutocompleteOptionName(t: LocaleTFunction, titleLanguage: AniListSearchTitleLanguage, value: AnilistEntryTypeByKind<Kind>) {
 		const rawYear = value.seasonYear ?? value.startDate?.year ?? null;
-		const year = isNullishOrZero(rawYear) ? t(Root.Unknown) : rawYear.toString();
-		const kind = t(isNullishOrEmpty(value.format) ? Root.Unknown : FormatKeys[value.format]);
+		const year = isNullishOrZero(rawYear) ? t('commands/anilist:unknown') : rawYear.toString();
+		const kind = t(isNullishOrEmpty(value.format) ? 'commands/anilist:unknown' : FormatKeys[value.format]);
 		const description = ` — ${year} ${kind}`;
 
-		const title = getAniListTitle(value.title, t.lng as LocaleString, value.countryOfOrigin, titleLanguage);
+		const title = getAniListTitle(value.title, t.lng, value.countryOfOrigin, titleLanguage);
 		return `${cutText(title, 100 - description.length)}${description}`;
 	}
 

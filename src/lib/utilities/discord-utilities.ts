@@ -5,16 +5,16 @@ import {
 	type APIButtonComponentWithCustomId,
 	type APIButtonComponentWithURL,
 	type APIChannel,
-	type APIMessageActionRowComponent
+	type APIComponentInMessageActionRow
 } from 'discord-api-types/v10';
 
 export function isNsfwChannel(channel: Partial<APIChannel>): boolean {
 	return 'nsfw' in channel ? (channel.nsfw ?? false) : false;
 }
 
-export function makeActionRow<Component extends APIMessageActionRowComponent>(
+export function makeActionRow<Component extends APIComponentInMessageActionRow>(
 	components: Component[]
-): APIActionRowComponent<APIMessageActionRowComponent> {
+): APIActionRowComponent<APIComponentInMessageActionRow> {
 	return { type: ComponentType.ActionRow, components };
 }
 

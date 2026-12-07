@@ -1,21 +1,20 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { parseURL } from '@sapphire/utilities';
 import { Command, RegisterCommand, type InteractionArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, LanguageKeys.Commands.Waifu.RootName, LanguageKeys.Commands.Waifu.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/waifu:name', 'commands/waifu:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 		.addStringOption((builder) =>
-			applyLocalizedBuilder(builder, LanguageKeys.Commands.Waifu.OptionRange).addChoices(
-				createSelectMenuChoiceName(LanguageKeys.Commands.Waifu.KeyAll, { value: 'all' }),
-				createSelectMenuChoiceName(LanguageKeys.Commands.Waifu.KeyMediumQuality, { value: 'medium' }),
-				createSelectMenuChoiceName(LanguageKeys.Commands.Waifu.KeyHighQuality, { value: 'high' }),
-				createSelectMenuChoiceName(LanguageKeys.Commands.Waifu.KeyLowQuality, { value: 'low' })
+			applyLocalizedBuilder(builder, 'commands/waifu:optionsRange').addChoices(
+				createSelectMenuChoiceName('commands/waifu:keyAll', { value: 'all' }),
+				createSelectMenuChoiceName('commands/waifu:keyMediumQuality', { value: 'medium' }),
+				createSelectMenuChoiceName('commands/waifu:keyHighQuality', { value: 'high' }),
+				createSelectMenuChoiceName('commands/waifu:keyLowQuality', { value: 'low' })
 			)
 		)
 )
@@ -44,7 +43,7 @@ export class UserCommand extends Command {
 			.setURL(url)
 			.setColor(BrandingColors.Primary)
 			.setImage(this.getImageUrl(url))
-			.setFooter({ text: resolveKey(interaction, LanguageKeys.Commands.Waifu.Footer) })
+			.setFooter({ text: getSupportedLanguageT(interaction)('commands/waifu:footer') })
 			.setTimestamp()
 			.toJSON();
 

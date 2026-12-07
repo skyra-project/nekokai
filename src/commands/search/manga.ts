@@ -2,18 +2,15 @@ import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { anilistMangaGet, anilistMangaSearch, handleAniListResult } from '#lib/anilist';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { AnimeCommand } from '#lib/structures/AnimeCommand';
 
-const Root = LanguageKeys.Commands.AniList;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.Manga.RootName, Root.Manga.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/anilist-manga:name', 'commands/anilist-manga:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
-		.addIntegerOption((option) => applyLocalizedBuilder(option, Root.Manga.OptionsManga).setRequired(true).setAutocomplete(true))
-		.addBooleanOption((option) => applyLocalizedBuilder(option, Root.OptionsHideDescription))
-		.addBooleanOption((option) => applyLocalizedBuilder(option, Root.OptionsHide))
+		.addIntegerOption((option) => applyLocalizedBuilder(option, 'commands/anilist-manga:optionsManga').setRequired(true).setAutocomplete(true))
+		.addBooleanOption((option) => applyLocalizedBuilder(option, 'commands/anilist:optionsHideDescription'))
+		.addBooleanOption((option) => applyLocalizedBuilder(option, 'commands/anilist:optionsHide'))
 )
 export class UserCommand extends AnimeCommand<'manga'> {
 	public override async chatInputRun(interaction: Command.ChatInputInteraction, options: AnimeCommand.Arguments<'manga'>) {
