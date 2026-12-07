@@ -5,10 +5,9 @@ import { at } from '@sapphire/iterator-utilities/at';
 import { Result, err, ok } from '@sapphire/result';
 import { envParseString } from '@skyra/env-utilities';
 import { Command, type TransformedArguments } from '@skyra/http-framework';
-import { resolveKey, resolveUserKey, type TypedT } from '@skyra/http-framework-i18n';
+import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleKey } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { isNsfwChannel } from '#lib/utilities/discord-utilities';
 
 export class WeebCommand extends Command {
@@ -39,16 +38,16 @@ export class WeebCommand extends Command {
 			.setURL(url)
 			.setColor(BrandingColors.Primary)
 			.setImage(url)
-			.setFooter({ text: resolveKey(interaction, LanguageKeys.Commands.Anime.PoweredByWeebSh) });
+			.setFooter({ text: getSupportedLanguageT(interaction)('commands/anime:poweredByWeebSh') });
 		return interaction.reply({ content, embeds: [embed.toJSON()] });
 	}
 
-	private handleError(interaction: Command.ChatInputInteraction, error: TypedT) {
-		const content = resolveUserKey(interaction, error);
+	private handleError(interaction: Command.ChatInputInteraction, error: LocaleKey) {
+		const content = getSupportedUserLanguageT(interaction)(error);
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 
-	private async get(url: URL): Promise<Result<string, TypedT>> {
+	private async get(url: URL): Promise<Result<string, LocaleKey>> {
 		// We will abort requests that take longer than 2 seconds, to be safe with the 3 second limit:
 		const abort = new AbortController();
 		const timer = setTimeout(() => abort.abort('TimeoutError'), 2000);
@@ -74,9 +73,7 @@ export class WeebCommand extends Command {
 		}
 
 		if (this.cache.size === 0) {
-			const key = result.isOkAnd((value) => value.status >= 500)
-				? LanguageKeys.Commands.Anime.UnavailableError
-				: LanguageKeys.Commands.Anime.UnexpectedError;
+			const key = result.isOkAnd((value) => value.status >= 500) ? 'commands/anime:unavailableError' : 'commands/anime:unexpectedError';
 			return err(key);
 		}
 

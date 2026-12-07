@@ -3,11 +3,10 @@ import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
 import { filterNullish, isNullishOrEmpty } from '@sapphire/utilities';
 import { container, type Interactions, type MessageResponseOptions } from '@skyra/http-framework';
-import { getSupportedLanguageT, getSupportedUserLanguageT, resolveUserKey, type TFunction } from '@skyra/http-framework-i18n';
+import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
 import { ButtonStyle, MessageFlags, type APIButtonComponent, type APIMessageComponentEmoji, type LocaleString } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import type { MediaTitle } from '#lib/utilities/anilist/types';
 import { parseAniListDescription, type AnilistEntryTypeByKind } from '#lib/utilities/anilist/utilities';
 import { makeActionButton, makeActionRow, makeLinkButton } from '#lib/utilities/discord-utilities';
@@ -16,7 +15,6 @@ import { minutes } from '#lib/utilities/time-utilities';
 
 type AniListKind = 'anime' | 'manga';
 
-const Root = LanguageKeys.Commands.AniList;
 const EmojiShare: APIMessageComponentEmoji = { id: '1302063661505839154', name: 'share', animated: false };
 
 export function handleAniListResult<Kind extends AniListKind>(options: HandlerOptions<Kind>) {
@@ -34,7 +32,7 @@ export function handleAniListResult<Kind extends AniListKind>(options: HandlerOp
 function createResponse(
 	kind: AniListKind,
 	value: AnilistEntryTypeByKind<AniListKind>,
-	t: TFunction,
+	t: LocaleTFunction,
 	hideDescription: boolean,
 	hide: boolean
 ): MessageResponseOptions {
@@ -42,7 +40,7 @@ function createResponse(
 	if (value.siteUrl) {
 		const button = makeLinkButton({
 			url: value.siteUrl,
-			label: t(Root.ButtonSource)
+			label: t('commands/anilist:buttonSource')
 		});
 		buttons.push(button);
 	}
@@ -51,7 +49,7 @@ function createResponse(
 		const button = makeActionButton({
 			style: ButtonStyle.Primary,
 			custom_id: `anilist.${kind}.${hideDescription ? '1' : '0'}.${value.id}`,
-			label: t(Root.ButtonShare),
+			label: t('commands/anilist:buttonShare'),
 			emoji: EmojiShare
 		});
 		buttons.push(button);
@@ -66,13 +64,15 @@ function createResponse(
 
 function createErrorResponse(interaction: SupportedInteraction, kind: AniListKind) {
 	return {
-		content: resolveUserKey(interaction, kind === 'anime' ? Root.Anime.SearchError : Root.Manga.SearchError),
+		content: getSupportedUserLanguageT(interaction)(
+			kind === 'anime' ? 'commands/anilist-anime:searchError' : 'commands/anilist-manga:searchError'
+		),
 		flags: MessageFlags.Ephemeral
 	};
 }
 
-function createEmbed(value: AnilistEntryTypeByKind<AniListKind>, t: TFunction, hideDescription: boolean) {
-	const locale = t.lng as LocaleString;
+function createEmbed(value: AnilistEntryTypeByKind<AniListKind>, t: LocaleTFunction, hideDescription: boolean) {
+	const locale = t.lng;
 	return new EmbedBuilder()
 		.setColor(BrandingColors.Primary)
 		.setTitle(getAniListTitle(value.title, locale, value.countryOfOrigin, AniListSearchTitleLanguage.English))
@@ -82,8 +82,8 @@ function createEmbed(value: AnilistEntryTypeByKind<AniListKind>, t: TFunction, h
 		.setFooter({ text: '© anilist.co' });
 }
 
-function createEmbedDescription(value: AnilistEntryTypeByKind<AniListKind>, t: TFunction, hideDescription: boolean): string {
-	const anilistTitles = t(Root.EmbedTitles);
+function createEmbedDescription(value: AnilistEntryTypeByKind<AniListKind>, t: LocaleTFunction, hideDescription: boolean): string {
+	const anilistTitles = t('commands/anilist:embedTitles', { returnObjects: true });
 	const description = [
 		createEmbedDescriptionLanguageName(t, anilistTitles.romajiName, value.title.romaji),
 		createEmbedDescriptionLanguageName(t, anilistTitles.englishName, value.title.english),
@@ -95,15 +95,15 @@ function createEmbedDescription(value: AnilistEntryTypeByKind<AniListKind>, t: T
 	}
 
 	if ('episodes' in value && value.episodes) {
-		description.push(`${bold(anilistTitles.episodes)}: ${t(LanguageKeys.Common.FormatNumber, { value: value.episodes })}`);
+		description.push(`${bold(anilistTitles.episodes)}: ${t('commands/common:formatNumber', { value: value.episodes })}`);
 	}
 
 	if ('chapters' in value && value.chapters) {
-		description.push(`${bold(anilistTitles.chapters)}: ${t(LanguageKeys.Common.FormatNumber, { value: value.chapters })}`);
+		description.push(`${bold(anilistTitles.chapters)}: ${t('commands/common:formatNumber', { value: value.chapters })}`);
 	}
 
 	if ('volumes' in value && value.volumes) {
-		description.push(`${bold(anilistTitles.volumes)}: ${t(LanguageKeys.Common.FormatNumber, { value: value.volumes })}`);
+		description.push(`${bold(anilistTitles.volumes)}: ${t('commands/common:formatNumber', { value: value.volumes })}`);
 	}
 
 	if ('duration' in value && value.duration) {
@@ -122,31 +122,31 @@ function createEmbedDescription(value: AnilistEntryTypeByKind<AniListKind>, t: T
 	return description.join('\n');
 }
 
-function createEmbedDescriptionLanguageName(t: TFunction, title: string, value: string | null | undefined) {
-	return `${bold(title)}: ${isNullishOrEmpty(value) ? t(LanguageKeys.Common.None) : value}`;
+function createEmbedDescriptionLanguageName(t: LocaleTFunction, title: string, value: string | null | undefined) {
+	return `${bold(title)}: ${isNullishOrEmpty(value) ? t('commands/common:none') : value}`;
 }
 
 type ExternalLinks = AnilistEntryTypeByKind<AniListKind>['externalLinks'];
-function createEmbedDescriptionExternalLinks(t: TFunction, title: string, links: ExternalLinks): string | null {
+function createEmbedDescriptionExternalLinks(t: LocaleTFunction, title: string, links: ExternalLinks): string | null {
 	if (isNullishOrEmpty(links)) return null;
 
 	const formatted = links //
 		.map((link) => (link?.url && link.site ? hyperlink(link.site, hideLinkEmbed(link.url)) : undefined))
 		.filter(filterNullish);
 
-	return isNullishOrEmpty(formatted) ? null : `${bold(title)}: ${t(LanguageKeys.Common.FormatList, { value: formatted })}`;
+	return isNullishOrEmpty(formatted) ? null : `${bold(title)}: ${t('commands/common:formatList', { value: formatted })}`;
 }
 
-function getCountry(t: TFunction, origin: NonNullable<AnilistEntryTypeByKind<AniListKind>['countryOfOrigin']>) {
+function getCountry(t: LocaleTFunction, origin: NonNullable<AnilistEntryTypeByKind<AniListKind>['countryOfOrigin']>) {
 	switch (origin) {
 		case 'CN':
-			return `${t(Root.CountryChina)} 🇨🇳`;
+			return `${t('commands/anilist:countryChina')} 🇨🇳`;
 		case 'JP':
-			return `${t(Root.CountryJapan)} 🇯🇵`;
+			return `${t('commands/anilist:countryJapan')} 🇯🇵`;
 		case 'KR':
-			return `${t(Root.CountryKorea)} 🇰🇷`;
+			return `${t('commands/anilist:countryKorea')} 🇰🇷`;
 		case 'TW':
-			return `${t(Root.CountryTaiwan)} 🇹🇼`;
+			return `${t('commands/anilist:countryTaiwan')} 🇹🇼`;
 		default:
 			container.logger.warn(`[ANILIST] Received unknown origin: ${origin}`);
 			return origin;

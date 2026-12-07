@@ -2,35 +2,36 @@ import { AniListSearchTitleLanguage } from '@prisma/client';
 import { Command, RegisterCommand, RegisterSubcommand, type InteractionArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-
-const Root = LanguageKeys.Commands.Preferences;
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/preferences:name', 'commands/preferences:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 )
 export class UserCommand extends Command {
-	@RegisterSubcommand((builder) => applyLocalizedBuilder(builder, Root.View))
+	@RegisterSubcommand((builder) => applyLocalizedBuilder(builder, 'commands/preferences:view'))
 	public async view(interaction: Command.ChatInputInteraction) {
 		const settings = await this.container.prisma.user.findUnique({ where: { id: BigInt(interaction.user.id) } });
 
 		const t = getSupportedUserLanguageT(interaction);
-		const titleLanguage = t(Root.ResponseViewTitleLanguage(settings?.preferredAniListSearchTitleLanguage ?? AniListSearchTitleLanguage.Unset));
+		const titleLanguage = t(
+			`commands/preferences:optionsTitleLanguageChoice${settings?.preferredAniListSearchTitleLanguage ?? AniListSearchTitleLanguage.Unset}`
+		);
 
-		const content = t(Root.ResponseView, { titleLanguage });
+		const content = t('commands/preferences:responseView', { titleLanguage });
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.Edit).addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsTitleLanguage)
+		applyLocalizedBuilder(builder, 'commands/preferences:edit').addStringOption((builder) =>
+			applyLocalizedBuilder(builder, 'commands/preferences:optionsTitleLanguage')
 				.addChoices(
-					createSelectMenuChoiceName(Root.OptionsTitleLanguageChoiceEnglish, { value: AniListSearchTitleLanguage.English }),
-					createSelectMenuChoiceName(Root.OptionsTitleLanguageChoiceRomaji, { value: AniListSearchTitleLanguage.Romaji }),
-					createSelectMenuChoiceName(Root.OptionsTitleLanguageChoiceNative, { value: AniListSearchTitleLanguage.Native }),
-					createSelectMenuChoiceName(Root.OptionsTitleLanguageChoiceUnset, { value: AniListSearchTitleLanguage.Unset })
+					createSelectMenuChoiceName('commands/preferences:optionsTitleLanguageChoiceEnglish', {
+						value: AniListSearchTitleLanguage.English
+					}),
+					createSelectMenuChoiceName('commands/preferences:optionsTitleLanguageChoiceRomaji', { value: AniListSearchTitleLanguage.Romaji }),
+					createSelectMenuChoiceName('commands/preferences:optionsTitleLanguageChoiceNative', { value: AniListSearchTitleLanguage.Native }),
+					createSelectMenuChoiceName('commands/preferences:optionsTitleLanguageChoiceUnset', { value: AniListSearchTitleLanguage.Unset })
 				)
 				// NOTE: This would not be required, but since it's currently the only option, then it's fine.
 				.setRequired(true)
@@ -47,16 +48,16 @@ export class UserCommand extends Command {
 		});
 
 		const t = getSupportedUserLanguageT(interaction);
-		const content = t(Root.ResponseSuccess);
+		const content = t('commands/preferences:responseSuccess');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.Reset).addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsResetKey)
+		applyLocalizedBuilder(builder, 'commands/preferences:reset').addStringOption((builder) =>
+			applyLocalizedBuilder(builder, 'commands/preferences:optionsResetKey')
 				.addChoices(
-					createSelectMenuChoiceName(Root.OptionsResetKeyAll, { value: 'all' }),
-					createSelectMenuChoiceName(Root.OptionsResetKeyTitleLanguage, { value: 'title-language' })
+					createSelectMenuChoiceName('commands/preferences:optionsResetKeyAll', { value: 'all' }),
+					createSelectMenuChoiceName('commands/preferences:optionsTitleLanguageName', { value: 'title-language' })
 				)
 				.setRequired(true)
 		)
@@ -75,7 +76,7 @@ export class UserCommand extends Command {
 		}
 
 		const t = getSupportedUserLanguageT(interaction);
-		const content = t(Root.ResponseSuccess);
+		const content = t('commands/preferences:responseSuccess');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 }
