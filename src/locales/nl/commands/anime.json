@@ -86,6 +86,8 @@
 	"tickleDescription": "Geeft een afbeelding waar je iemand kietelt",
 	"tickleName": "kietelen",
 	"tickleOptionDescription": "Het persoon om te kietelen",
+	"unavailableError": "weeb.sh is momenteel niet beschikbaar, probeer het later opnieuw.",
+	"unexpectedError": "Er is iets misgegaan bij het ophalen van de afbeelding, probeer het later opnieuw.",
 	"wastedDescription": "Geeft een afbeelding waar je dronken bent",
 	"wastedName": "dronken",
 	"userOptionName": "gebruiker"

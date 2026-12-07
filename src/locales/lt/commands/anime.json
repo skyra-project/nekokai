@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh šiuo metu nepasiekiamas, bandyk dar kartą vėliau.",
+	"unexpectedError": "Gaunant paveikslėlį įvyko klaida, bandyk dar kartą vėliau."
+}

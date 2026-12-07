@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh sedang tidak tersedia, silakan coba lagi nanti.",
+	"unexpectedError": "Terjadi kesalahan saat mengambil gambar, silakan coba lagi nanti."
+}

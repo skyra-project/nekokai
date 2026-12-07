@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh trenutačno nije dostupan, pokušaj ponovno kasnije.",
+	"unexpectedError": "Nešto je pošlo po zlu prilikom dohvaćanja slike, pokušaj ponovno kasnije."
+}
