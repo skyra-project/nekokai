@@ -1,10 +1,10 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { WeebCommand } from '#lib/structures/WeebCommand';
 import { SlashCommandBuilder } from '@discordjs/builders';
 import { isNullish } from '@sapphire/utilities';
 import { RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { WeebCommand } from '#lib/structures/WeebCommand';
 
 const Root = LanguageKeys.Commands.Anime;
 

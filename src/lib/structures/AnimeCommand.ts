@@ -1,5 +1,3 @@
-import { getAniListTitle, MediaFormat, type AnilistEntryTypeByKind } from '#lib/anilist';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty, isNullishOrZero } from '@sapphire/utilities';
@@ -7,6 +5,8 @@ import { Command, type AutocompleteInteractionArguments } from '@skyra/http-fram
 import { getSupportedUserLanguageT, type TFunction, type TypedT } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
 import type { LocaleString } from 'discord-api-types/v10';
+import { getAniListTitle, MediaFormat, type AnilistEntryTypeByKind } from '#lib/anilist';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 const Root = LanguageKeys.Commands.AniList;
 

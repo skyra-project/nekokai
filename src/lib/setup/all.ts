@@ -1,9 +1,8 @@
 import '#lib/setup/logger';
 import '#lib/setup/prisma';
+import '@skyra/shared-http-pieces/register';
 import { setup as envRun } from '@skyra/env-utilities';
 import { initializeSentry, setInvite, setRepository } from '@skyra/shared-http-pieces';
-
-import '@skyra/shared-http-pieces/register';
 
 export function setup() {
 	envRun(new URL('../../../src/.env', import.meta.url));
