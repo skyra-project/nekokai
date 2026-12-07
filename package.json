@@ -52,7 +52,7 @@
 		"@sapphire/ts-config": "^5.0.1",
 		"@skyra/i18next-type-generator": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator",
 		"@types/he": "^1.2.3",
-		"@types/node": "^24.10.0",
+		"@types/node": "^26.6.11",
 		"cz-conventional-changelog": "^3.3.0",
 		"eslint-config-neon": "^0.5.4",
 		"i18next": "27.2.11",
