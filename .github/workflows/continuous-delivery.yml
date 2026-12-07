@@ -7,9 +7,11 @@ on:
       - main
     paths:
       - 'src/**'
+      - 'prisma/**'
       - 'Dockerfile'
       - '.github/workflows/continuous-delivery.yml'
       - 'package.json'
+      - 'yarn.lock'
 
 jobs:
   PublishNekokai:
@@ -31,4 +33,19 @@ jobs:
         with:
           push: true
           context: .
-          tags: ghcr.io/skyra-project/nekokai:latest
+          target: runner
+          tags: |
+            ghcr.io/skyra-project/nekokai:latest
+            ghcr.io/skyra-project/nekokai:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build and push Nekokai migrate Docker image
+        uses: docker/build-push-action@v6.9.0
+        with:
+          push: true
+          context: .
+          target: migrate
+          tags: |
+            ghcr.io/skyra-project/nekokai-migrate:latest
+            ghcr.io/skyra-project/nekokai-migrate:${{ github.sha }}
+          cache-from: type=gha
