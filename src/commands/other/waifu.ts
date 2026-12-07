@@ -1,10 +1,10 @@
-import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { EmbedBuilder } from '@discordjs/builders';
 import { parseURL } from '@sapphire/utilities';
 import { Command, RegisterCommand, type InteractionArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 @RegisterCommand((builder) =>
 	applyLocalizedBuilder(builder, LanguageKeys.Commands.Waifu.RootName, LanguageKeys.Commands.Waifu.RootDescription)

@@ -1,5 +1,5 @@
-import { anilistAnimeGet, anilistMangaGet, handleAniListResult } from '#lib/anilist';
 import { InteractionHandler, type Interactions } from '@skyra/http-framework';
+import { anilistAnimeGet, anilistMangaGet, handleAniListResult } from '#lib/anilist';
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: Interactions.MessageComponentButton, parameters: Parameters) {
