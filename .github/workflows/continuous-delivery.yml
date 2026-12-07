@@ -11,6 +11,7 @@ on:
       - 'Dockerfile'
       - '.github/workflows/continuous-delivery.yml'
       - 'package.json'
+      - 'yarn.lock'
 
 jobs:
   PublishNekokai:
