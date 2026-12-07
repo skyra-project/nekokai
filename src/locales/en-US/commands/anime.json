@@ -86,6 +86,8 @@
 	"tickleDescription": "Provides an image of you tickling somebody",
 	"tickleName": "tickle",
 	"tickleOptionDescription": "The person to tickle",
+	"unavailableError": "weeb.sh is unavailable right now, please try again later.",
+	"unexpectedError": "Something went wrong while fetching the image, please try again later.",
 	"wastedDescription": "Provides an image of you being wasted",
 	"wastedName": "wasted",
 	"userOptionName": "user"

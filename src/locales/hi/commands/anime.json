@@ -86,6 +86,8 @@
 	"tickleDescription": "किसी को गुदगुदाते हुए आपकी छवि प्रदान करता है",
 	"tickleName": "गुदगुदी",
 	"tickleOptionDescription": "वह व्यक्ति जिसे गुदगुदी करनी है",
+	"unavailableError": "weeb.sh अभी उपलब्ध नहीं है, कृपया बाद में फिर से प्रयास करें।",
+	"unexpectedError": "छवि प्राप्त करते समय कुछ गलत हो गया, कृपया बाद में फिर से प्रयास करें।",
 	"wastedDescription": "आपके बर्बाद होने की एक छवि प्रदान करता है",
 	"wastedName": "बर्बाद",
 	"userOptionName": "उपयोगकर्ता"

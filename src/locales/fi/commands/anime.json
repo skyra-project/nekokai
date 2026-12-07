@@ -86,6 +86,8 @@
 	"tickleDescription": "Saa kuva jossa kutitat jotakuta",
 	"tickleName": "kutita",
 	"tickleOptionDescription": "Käyttäjä jota kutitat",
+	"unavailableError": "weeb.sh ei ole juuri nyt käytettävissä, yritä myöhemmin uudelleen.",
+	"unexpectedError": "Kuvan hakemisessa tapahtui virhe, yritä myöhemmin uudelleen.",
 	"wastedDescription": "Saa kuva jossa olet kännissä",
 	"wastedName": "känni",
 	"userOptionName": "käyttäjä"
