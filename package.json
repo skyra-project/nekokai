@@ -1,12 +1,12 @@
 {
 	"name": "@skyra/nekokai",
 	"version": "1.0.0",
-	"description": "Your favourite Discord bot for anime, part of ArchId Network",
-	"author": "Skyra Project <contact@skyra.pw>",
-	"license": "Apache-2.0",
 	"private": true,
-	"main": "dist/main.js",
+	"description": "Your favourite Discord bot for anime, part of ArchId Network",
+	"license": "Apache-2.0",
+	"author": "Skyra Project <contact@skyra.pw>",
 	"type": "module",
+	"main": "dist/main.js",
 	"imports": {
 		"#lib/anilist": "./dist/lib/utilities/anilist/index.js",
 		"#lib/*": "./dist/lib/*.js"
@@ -20,7 +20,8 @@
 		"start": "node --enable-source-maps dist/main.js",
 		"test": "oxlint --type-aware src",
 		"lint": "oxlint --type-aware --fix src",
-		"format": "prettier --write --log-level=warn \"src/**/*.{js,ts,json}\"",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"update": "yarn upgrade-interactive"
 	},
 	"dependencies": {
@@ -45,16 +46,15 @@
 	"devDependencies": {
 		"@commitlint/cli": "^20.1.0",
 		"@commitlint/config-conventional": "^20.0.0",
-		"@sapphire/prettier-config": "^2.0.0",
 		"@sapphire/ts-config": "^5.0.1",
 		"@types/he": "^1.2.3",
 		"@types/node": "^24.10.0",
 		"cz-conventional-changelog": "^3.3.0",
 		"eslint-config-neon": "^0.5.4",
 		"lint-staged": "^16.0.0",
+		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"prettier": "^3.3.3",
 		"prisma": "^6.0.0",
 		"typescript": "~5.4.5"
 	},
@@ -63,26 +63,25 @@
 		"discord-api-types": "^0.37.100",
 		"minimist": "^1.2.8"
 	},
-	"engines": {
-		"node": ">=22.11.0"
+	"lint-staged": {
+		"*": "yarn oxfmt --no-error-on-unmatched-pattern",
+		"*.{mjs,js,ts}": "yarn oxlint --type-aware --fix"
 	},
 	"commitlint": {
 		"extends": [
 			"@commitlint/config-conventional"
 		]
 	},
-	"lint-staged": {
-		"*": "prettier --ignore-unknown --write",
-		"*.{mjs,js,ts}": "yarn oxlint --type-aware --fix"
-	},
 	"config": {
 		"commitizen": {
 			"path": "./node_modules/cz-conventional-changelog"
 		}
 	},
-	"prettier": "@sapphire/prettier-config",
-	"packageManager": "yarn@4.5.1",
+	"engines": {
+		"node": ">=22.11.0"
+	},
 	"volta": {
 		"node": "24.11.0"
-	}
+	},
+	"packageManager": "yarn@4.5.1"
 }

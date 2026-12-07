@@ -22,6 +22,8 @@ jobs:
         run: yarn --immutable
       - name: Run oxlint
         run: yarn oxlint --type-aware --format=github src
+      - name: Check formatting
+        run: yarn format:check
 
   Building:
     name: Building NodeJS
