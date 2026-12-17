@@ -3,7 +3,7 @@ import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
 import { filterNullish, isNullishOrEmpty } from '@sapphire/utilities';
 import { container, type Interactions, type MessageResponseOptions } from '@skyra/http-framework';
-import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleTFunction } from '@skyra/http-framework-i18n';
+import { resolveT, resolveUserT, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
 import { ButtonStyle, MessageFlags, type APIButtonComponent, type APIMessageComponentEmoji, type LocaleString } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
@@ -22,7 +22,7 @@ export function handleAniListResult<Kind extends AniListKind>(options: HandlerOp
 	const hide = options.hide ?? false;
 	const hideDescription = options.hideDescription ?? false;
 
-	const t = hide ? getSupportedUserLanguageT(interaction) : getSupportedLanguageT(interaction);
+	const t = hide ? resolveUserT(interaction) : resolveT(interaction);
 	return options.result.match({
 		ok: (value) => (isNullishOrEmpty(value) ? createErrorResponse(interaction, kind) : createResponse(kind, value, t, hideDescription, hide)),
 		err: () => createErrorResponse(interaction, kind)
@@ -64,9 +64,7 @@ function createResponse(
 
 function createErrorResponse(interaction: SupportedInteraction, kind: AniListKind) {
 	return {
-		content: getSupportedUserLanguageT(interaction)(
-			kind === 'anime' ? 'commands/anilist-anime:searchError' : 'commands/anilist-manga:searchError'
-		),
+		content: resolveUserT(interaction)(kind === 'anime' ? 'commands/anilist-anime:searchError' : 'commands/anilist-manga:searchError'),
 		flags: MessageFlags.Ephemeral
 	};
 }

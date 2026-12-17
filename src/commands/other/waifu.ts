@@ -1,7 +1,7 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { parseURL } from '@sapphire/utilities';
 import { Command, RegisterCommand, type InteractionArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
 
@@ -43,7 +43,7 @@ export class UserCommand extends Command {
 			.setURL(url)
 			.setColor(BrandingColors.Primary)
 			.setImage(this.getImageUrl(url))
-			.setFooter({ text: getSupportedLanguageT(interaction)('commands/waifu:footer') })
+			.setFooter({ text: resolveT(interaction)('commands/waifu:footer') })
 			.setTimestamp()
 			.toJSON();
 

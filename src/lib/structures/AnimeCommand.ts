@@ -2,7 +2,7 @@ import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
 import { cutText, isNullishOrEmpty, isNullishOrZero } from '@sapphire/utilities';
 import { Command, type AutocompleteInteractionArguments } from '@skyra/http-framework';
-import { getSupportedUserLanguageT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
+import { resolveUserT, type LocaleKey, type LocaleTFunction } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
 import { getAniListTitle, MediaFormat, type AnilistEntryTypeByKind } from '#lib/anilist';
 
@@ -22,7 +22,7 @@ const FormatKeys = {
 export abstract class AnimeCommand<Kind extends 'anime' | 'manga'> extends Command {
 	public override async autocompleteRun(interaction: Command.AutocompleteInteraction, options: AnimeCommand.AutocompleteArguments<Kind>) {
 		const result = await this.autocompleteFetch(options);
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 
 		const preferences = await this.container.prisma.user.findUnique({ where: { id: BigInt(interaction.user.id) } });
 		const titleLanguage = preferences?.preferredAniListSearchTitleLanguage ?? AniListSearchTitleLanguage.Unset;

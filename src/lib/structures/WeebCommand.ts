@@ -5,7 +5,7 @@ import { at } from '@sapphire/iterator-utilities/at';
 import { Result, err, ok } from '@sapphire/result';
 import { envParseString } from '@skyra/env-utilities';
 import { Command, type TransformedArguments } from '@skyra/http-framework';
-import { getSupportedLanguageT, getSupportedUserLanguageT, type LocaleKey } from '@skyra/http-framework-i18n';
+import { resolveT, resolveUserT, type LocaleKey } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
 import { isNsfwChannel } from '#lib/utilities/discord-utilities';
@@ -38,12 +38,12 @@ export class WeebCommand extends Command {
 			.setURL(url)
 			.setColor(BrandingColors.Primary)
 			.setImage(url)
-			.setFooter({ text: getSupportedLanguageT(interaction)('commands/anime:poweredByWeebSh') });
+			.setFooter({ text: resolveT(interaction)('commands/anime:poweredByWeebSh') });
 		return interaction.reply({ content, embeds: [embed.toJSON()] });
 	}
 
 	private handleError(interaction: Command.ChatInputInteraction, error: LocaleKey) {
-		const content = getSupportedUserLanguageT(interaction)(error);
+		const content = resolveUserT(interaction)(error);
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 

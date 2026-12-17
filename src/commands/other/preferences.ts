@@ -1,6 +1,6 @@
 import { AniListSearchTitleLanguage } from '@prisma/client';
 import { Command, RegisterCommand, RegisterSubcommand, type InteractionArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveUserT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 
 @RegisterCommand((builder) =>
@@ -13,7 +13,7 @@ export class UserCommand extends Command {
 	public async view(interaction: Command.ChatInputInteraction) {
 		const settings = await this.container.prisma.user.findUnique({ where: { id: BigInt(interaction.user.id) } });
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const titleLanguage = t(
 			`commands/preferences:optionsTitleLanguageChoice${settings?.preferredAniListSearchTitleLanguage ?? AniListSearchTitleLanguage.Unset}`
 		);
@@ -47,7 +47,7 @@ export class UserCommand extends Command {
 			where: { id }
 		});
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const content = t('commands/preferences:responseSuccess');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
@@ -75,7 +75,7 @@ export class UserCommand extends Command {
 			});
 		}
 
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const content = t('commands/preferences:responseSuccess');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
