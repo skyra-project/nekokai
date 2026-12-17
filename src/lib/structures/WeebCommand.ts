@@ -1,6 +1,5 @@
-import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { isNsfwChannel } from '#lib/utilities/discord-utilities';
+import { platform, release } from 'node:os';
+import { setTimeout } from 'node:timers';
 import { EmbedBuilder, userMention } from '@discordjs/builders';
 import { at } from '@sapphire/iterator-utilities/at';
 import { Result, err, ok } from '@sapphire/result';
@@ -8,8 +7,9 @@ import { envParseString } from '@skyra/env-utilities';
 import { Command, type TransformedArguments } from '@skyra/http-framework';
 import { resolveKey, resolveUserKey, type TypedT } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
-import { platform, release } from 'node:os';
-import { setTimeout } from 'node:timers';
+import { BrandingColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { isNsfwChannel } from '#lib/utilities/discord-utilities';
 
 export class WeebCommand extends Command {
 	private readonly type: string;

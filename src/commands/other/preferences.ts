@@ -1,8 +1,8 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { AniListSearchTitleLanguage } from '@prisma/client';
 import { Command, RegisterCommand, RegisterSubcommand, type InteractionArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 const Root = LanguageKeys.Commands.Preferences;
 

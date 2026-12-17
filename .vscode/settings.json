@@ -1,5 +1,12 @@
 {
-	"eslint.validate": ["typescript"],
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.formatOnSave": true,
+	"oxc.fmt.configPath": ".oxfmtrc.json",
+	"eslint.enable": false,
+	"editor.codeActionsOnSave": {
+		"source.fixAll.oxc": "always",
+		"source.fixAll.eslint": "never"
+	},
 	"editor.tabSize": 4,
 	"editor.useTabStops": true,
 	"editor.insertSpaces": false,

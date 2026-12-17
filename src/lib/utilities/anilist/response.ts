@@ -1,10 +1,3 @@
-import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import type { MediaTitle } from '#lib/utilities/anilist/types';
-import { parseAniListDescription, type AnilistEntryTypeByKind } from '#lib/utilities/anilist/utilities';
-import { makeActionButton, makeActionRow, makeLinkButton } from '#lib/utilities/discord-utilities';
-import { durationFormatter } from '#lib/utilities/duration-formatter';
-import { minutes } from '#lib/utilities/time-utilities';
 import { bold, EmbedBuilder, hideLinkEmbed, hyperlink } from '@discordjs/builders';
 import { AniListSearchTitleLanguage } from '@prisma/client';
 import type { Result } from '@sapphire/result';
@@ -13,6 +6,13 @@ import { container, type Interactions, type MessageResponseOptions } from '@skyr
 import { getSupportedLanguageT, getSupportedUserLanguageT, resolveUserKey, type TFunction } from '@skyra/http-framework-i18n';
 import type { FetchError } from '@skyra/safe-fetch';
 import { ButtonStyle, MessageFlags, type APIButtonComponent, type APIMessageComponentEmoji, type LocaleString } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import type { MediaTitle } from '#lib/utilities/anilist/types';
+import { parseAniListDescription, type AnilistEntryTypeByKind } from '#lib/utilities/anilist/utilities';
+import { makeActionButton, makeActionRow, makeLinkButton } from '#lib/utilities/discord-utilities';
+import { durationFormatter } from '#lib/utilities/duration-formatter';
+import { minutes } from '#lib/utilities/time-utilities';
 
 type AniListKind = 'anime' | 'manga';
 

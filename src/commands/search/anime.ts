@@ -1,9 +1,9 @@
-import { anilistAnimeGet, anilistAnimeSearch, handleAniListResult } from '#lib/anilist';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { AnimeCommand } from '#lib/structures/AnimeCommand';
 import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { anilistAnimeGet, anilistAnimeSearch, handleAniListResult } from '#lib/anilist';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { AnimeCommand } from '#lib/structures/AnimeCommand';
 
 const Root = LanguageKeys.Commands.AniList;
 

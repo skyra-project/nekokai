@@ -1,10 +1,10 @@
-import type { AnilistEntryAnime, AnilistEntryManga } from '#lib/utilities/anilist/types';
-import { TemporaryCollection } from '#lib/utilities/temporary-collection';
 import { Result, ok } from '@sapphire/result';
 import { Time } from '@sapphire/time-utilities';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { Json, safeTimedFetch, type FetchError, type FetchResult } from '@skyra/safe-fetch';
 import he from 'he';
+import type { AnilistEntryAnime, AnilistEntryManga } from '#lib/utilities/anilist/types';
+import { TemporaryCollection } from '#lib/utilities/temporary-collection';
 
 const cache = {
 	anime: {
