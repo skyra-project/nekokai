@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "A weeb.sh jelenleg nem érhető el, kérlek, próbáld újra később.",
+	"unexpectedError": "Hiba történt a kép lekérése közben, kérlek, próbáld újra később."
+}

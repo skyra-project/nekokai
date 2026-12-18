@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh hiện không khả dụng, vui lòng thử lại sau.",
+	"unexpectedError": "Đã xảy ra lỗi khi tải hình ảnh, vui lòng thử lại sau."
+}
