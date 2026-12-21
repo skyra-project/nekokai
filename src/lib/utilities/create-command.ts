@@ -1,24 +1,26 @@
 import { SlashCommandBuilder } from '@discordjs/builders';
 import { isNullish } from '@sapphire/utilities';
 import { RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, type LocaleKey } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { WeebCommand } from '#lib/structures/WeebCommand';
-
-const Root = LanguageKeys.Commands.Anime;
 
 export function createCommand(options: createCommand.Options): typeof WeebCommand {
 	const name = new URL(options.path).searchParams.get('name');
 	if (isNullish(name)) throw new TypeError('The provided path lacks of a "name" querystring parameter.');
 
-	const builder = applyLocalizedBuilder(new SlashCommandBuilder(), Root.CommandName(name), Root.CommandDescription(name))
+	// The name comes from the file at runtime, so these keys cannot be typed:
+	const builder = applyLocalizedBuilder(
+		new SlashCommandBuilder(),
+		`commands/anime:${name}Name` as LocaleKey,
+		`commands/anime:${name}Description` as LocaleKey
+	)
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.PrivateChannel);
 
 	if (options.user) {
 		builder.addUserOption((builder) =>
-			applyLocalizedBuilder(builder, Root.UserOptionName, Root.OptionDescription(name)) //
+			applyLocalizedBuilder(builder, 'commands/anime:userOptionName', `commands/anime:${name}OptionDescription` as LocaleKey) //
 				.setRequired(options.userRequired ?? false)
 		);
 	}
