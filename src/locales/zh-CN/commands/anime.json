@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh 当前不可用，请稍后再试。",
+	"unexpectedError": "获取图片时出错，请稍后再试。"
+}

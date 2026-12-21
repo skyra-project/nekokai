@@ -86,6 +86,8 @@
 	"tickleDescription": "Показывает, как вы щекочете кого-то",
 	"tickleName": "пощекотать",
 	"tickleOptionDescription": "Человек, которого вы хотите пощекотать",
+	"unavailableError": "weeb.sh сейчас недоступен, попробуйте ещё раз позже.",
+	"unexpectedError": "Что-то пошло не так при получении изображения, попробуйте ещё раз позже.",
 	"wastedDescription": "Показывает, как вас уделывают",
 	"wastedName": "потрачено",
 	"userOptionName": "пользователь"

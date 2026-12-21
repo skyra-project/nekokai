@@ -86,6 +86,8 @@
 	"tickleDescription": "Provee una imagen de ti haciendo cosquillas a alguien",
 	"tickleName": "hacer-cosquillas",
 	"tickleOptionDescription": "La persona a quien hacer cosquillas",
+	"unavailableError": "weeb.sh no está disponible en este momento, inténtalo de nuevo más tarde.",
+	"unexpectedError": "Algo salió mal al obtener la imagen, inténtalo de nuevo más tarde.",
 	"wastedDescription": "Provee una imagen de su eliminación",
 	"wastedName": "eliminación",
 	"userOptionName": "usuario"

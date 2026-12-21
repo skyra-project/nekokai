@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh jest obecnie niedostępny, spróbuj ponownie później.",
+	"unexpectedError": "Coś poszło nie tak podczas pobierania obrazu, spróbuj ponownie później."
+}

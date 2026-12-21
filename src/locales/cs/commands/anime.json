@@ -1,1 +1,4 @@
-{}
+{
+	"unavailableError": "weeb.sh je momentálně nedostupný, zkus to prosím později.",
+	"unexpectedError": "Při načítání obrázku se něco pokazilo, zkus to prosím později."
+}
